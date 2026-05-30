@@ -67,6 +67,7 @@ export default {
           <td>{{ libro.disponibilidad }}</td>
           <td>
         <button @click="eliminarLibro(libro.id, libro.titulo)">Eliminar</button>          </td>
+        <RouterLink :to="'/editarLibro/' + libro.id">Editar</RouterLink>
         </tr>
       </tbody>
     </table>
