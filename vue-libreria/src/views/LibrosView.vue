@@ -82,7 +82,6 @@ export default {
 </template>
 
 <style scoped>
-</style>
 
 table {
   width: 90%;
@@ -145,3 +144,4 @@ th {
   background-color: rgb(190, 125, 5);
   color: #fff;
 }
+</style>
