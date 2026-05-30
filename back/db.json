@@ -1,0 +1,22 @@
+{
+  "libros": [
+    {
+      "id": 1,
+      "titulo": "primer libro",
+      "autor": "Juan David",
+      "ISBN": "123456789",
+      "genero": "ficción",
+      "precio": "1 USD",
+      "disponibilidad": "true"
+    },
+    {
+      "id": 2,
+      "titulo": "primer libro",
+      "autor": "Juan David",
+      "ISBN": "123456789",
+      "genero": "ficción",
+      "precio": "1 USD",
+      "disponibilidad": "true"
+    }
+  ]
+}
