@@ -59,15 +59,22 @@ export default {
 
       <tbody>
         <tr v-for="libro in libros" :key="libro.id">
-          <td>{{ libro.id }}</td>
+          <td class="alinear">{{ libro.id }}</td>
           <td>{{ libro.titulo }}</td>
           <td>{{ libro.ISBN }}</td>
           <td>{{ libro.genero }}</td>
-          <td>{{ libro.precio }}</td>
+          <td class="alinear">{{ libro.precio }}</td>
           <td>{{ libro.disponibilidad }}</td>
           <td>
-        <button @click="eliminarLibro(libro.id, libro.titulo)">Eliminar</button>          </td>
-        <RouterLink :to="'/editarLibro/' + libro.id">Editar</RouterLink>
+            <div class="botones">
+              <button class="btn eliminar" @click="eliminarLibro(libro.id, libro.titulo)">
+                Eliminar
+              </button>
+              <RouterLink class="btn editar" :to="'/editarLibro/' + libro.id">
+                Editar
+              </RouterLink>
+            </div>
+          </td>
         </tr>
       </tbody>
     </table>
@@ -76,3 +83,65 @@ export default {
 
 <style scoped>
 </style>
+
+table {
+  width: 90%;
+  border-collapse: collapse;
+  margin: 25px auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+td,
+th {
+  border: 1px solid #000;
+  padding: 10px;
+}
+
+th {
+  background-color: #e2e2e2;
+}
+
+.alinear {
+  text-align: center;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-around;
+}
+
+.btn {
+  background-color: transparent;
+  border: none;
+  padding: 10px 15px;
+  text-decoration: none;
+  font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
+  color: #000;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 5px;
+  transition:
+    background-color 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+
+.eliminar {
+  background-color: red;
+  color: #fff;
+}
+
+.eliminar:hover {
+  background-color: rgb(180, 0, 0);
+  color: #fff;
+}
+
+.editar {
+  background-color: orange;
+  color: #fff;
+}
+
+.editar:hover {
+  background-color: rgb(190, 125, 5);
+  color: #fff;
+}
