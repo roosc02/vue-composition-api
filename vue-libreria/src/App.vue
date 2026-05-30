@@ -14,7 +14,7 @@ import { RouterLink, RouterView } from 'vue-router'
 <style scoped>
 .navbar {
   background-color: rgba(0, 0, 0, 0.1);
-  margin: 10px auto;
+  margin: 15px auto;
   width: 300px;
   display: flex;
   justify-content: space-around;
