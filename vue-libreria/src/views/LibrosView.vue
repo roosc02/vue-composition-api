@@ -4,6 +4,20 @@ import { ref, onMounted } from 'vue'
 
 export default {
   setup() {
+
+    const eliminarLibro = async (id, titulo) => {
+  const confirmDelete = window.confirm(`¿Está seguro de eliminar el libro ${titulo}?`)
+
+  if (confirmDelete) {
+    try {
+      await axios.delete(`http://localhost:3000/libros/${id}`)
+      listarLibros()
+    } catch (error) {
+      console.log('Error al eliminar el libro', error)
+    }
+  }
+}
+
     const libros = ref([])
 
     const listarLibros = async () => {
@@ -21,7 +35,8 @@ export default {
     })
 
     return {
-      libros,
+    libros,
+    eliminarLibro,
     }
   },
 }
@@ -51,8 +66,7 @@ export default {
           <td>{{ libro.precio }}</td>
           <td>{{ libro.disponibilidad }}</td>
           <td>
-            <button>Eliminar</button>
-          </td>
+        <button @click="eliminarLibro(libro.id, libro.titulo)">Eliminar</button>          </td>
         </tr>
       </tbody>
     </table>
